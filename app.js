@@ -48,16 +48,6 @@ element.classList.add("removing");
     todos.forEach(todo => {
         const div = document.createElement("div");
         div.classList.add("todo");
-        
-        if (["affiche","modifier","supprimer"]).includes(tache.category) {
-            div.classList.add(tache.category);
-        } else{
-            div.classList.add("other");
-        }
-        div.innerHTML = <h2></h2>
-    })
-
-    }
 
  
 
