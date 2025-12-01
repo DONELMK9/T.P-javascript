@@ -3,9 +3,59 @@ const category  = document.querySelector("#categorie");
 const description = document.querySelector("#description");
 const addBtn = document.querySelector("#addBtn");
 const todoList = document.querySelector("#todo-list");
+const dialog = document.getElementById("todoDialog");
+const showButton = document.getElementById("showButton");
+const closeButton = document.getElementById("closeButton");
+
 
 
 let todos = []
+
+function affichePopup() {
+    dialog.showMOdal();
+}
+function fermePopup() {
+    dialog.closest();
+}
+showButton.addEventListener('click', affichePopup);
+closeButton.addEventListener('click', fermePopup);
+
+
+ function saveTodos() {
+    const todostring = JSON.stringify(todos);
+    localStorage.setItem('todos', todostring);
+ }
+function loadTodos() {
+    const todostring = localStorage.getItem('todos');
+    if (!todostring) return;
+}
+
+function displayTodos() {
+    todoList.innerHTML = '';
+    todos.forEach((todos, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = 
+          <strong>${title}</strong> [${category}]<br>
+          $[{description}]<br>
+          <button onclick="deleteTodo(${index})">supprimer</button>;
+          todoList.appendChild(li);
+
+    });
+}
+function addBtn(title, category, description){
+    if (title.trim() === '') return;
+    todos.push({title,category,description});
+    saveTodos();
+    displayTodos();
+}
+
+function deleteTodo(index) {
+    todos.splice(index,1);
+    saveTodos();
+    displayTodos();
+}
+
+
 Form.addEventListerner("submit", function(e)) {
     e.preventDefault();
 
@@ -13,54 +63,8 @@ Form.addEventListerner("submit", function(e)) {
     const category = document.querySelector("#categorie").value;
     const description = document.querySelector("#description").value;
     
-    const tache = {
-        id: Date.now(),
-        title: titre,
-        category: categorie,
-        description: description,
-
-    };
-    todos.push(newTodo);
-    saveTodos();
-    displayTodos();
-    
- }
-
-
- function saveTodos() {
-    localStorage.setItem("todos", JSON,stringify(todos));
- }
-function loadTodos() { const storedTodos = localStorage.getItem("todos");
-    if (storedTodos) {
-        todos = JSON.parse(storedTodos)
-    }}
-
-function deleteTodo(id, element) {
-    if (!confirm("voulez-vous vraiment supprimer cette tache ?")) return;
-
+addBtn(title,category,description);
+from.rest();
+fermePopup();
 }
-element.classList.add("removing");
-    
- 
- function displayTodos() {
-    todoList.innerHTML = "";
-
-    todos.forEach(todo => {
-        const div = document.createElement("div");
-        div.classList.add("todo");
-
- 
-
-
-
-
-
-
-
-
-
-
-
-function save() {
-    localStorage.setItem("todos", JSON.stringify(todos))
-}
+loadTodos();
